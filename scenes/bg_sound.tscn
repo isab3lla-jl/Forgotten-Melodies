@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cgxuhdmmj1in6"]
+
+[ext_resource type="AudioStream" uid="uid://bu1gdoy8mgrcx" path="res://assets/music/STRING THEORY.wav" id="1_og8p3"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" unique_id=453304987]
+stream = ExtResource("1_og8p3")
+autoplay = true

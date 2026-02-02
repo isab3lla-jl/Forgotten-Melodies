@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cyb8mswk5ab6n"]
+
+[ext_resource type="Script" uid="uid://ck7wbjhd86cyr" path="res://scripts/masks.gd" id="1_syfqt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7odyp"]
+radius = 323.09
+
+[node name="Masks" type="Area2D" unique_id=1231055558]
+script = ExtResource("1_syfqt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=670781059]
+shape = SubResource("CircleShape2D_7odyp")

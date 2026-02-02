@@ -1,0 +1,245 @@
+[gd_scene format=3 uid="uid://bl38fw8binn53"]
+
+[ext_resource type="PackedScene" uid="uid://b3vxfvq05uw86" path="res://scenes/player.tscn" id="1_52nqi"]
+[ext_resource type="Script" uid="uid://bckt38gr4u5rw" path="res://scripts/fire.gd" id="1_crqtj"]
+[ext_resource type="Texture2D" uid="uid://chhfba4m3520x" path="res://assets/Lava/bg/Lava level fondo.png" id="2_ia3m4"]
+[ext_resource type="Texture2D" uid="uid://c86qvcoryp0eq" path="res://assets/Lava/bg/Lava cavern 1.2.png" id="3_tuqhi"]
+[ext_resource type="Texture2D" uid="uid://gsriqovncyii" path="res://assets/Lava/bg/Lava cavern 1.3.png" id="4_jwixg"]
+[ext_resource type="Texture2D" uid="uid://dq7chiliy8ac1" path="res://assets/Lava/bg/Lava string 1.3.png" id="5_sbjtb"]
+[ext_resource type="Texture2D" uid="uid://cs6d2mnixb4yl" path="res://assets/Lava/bg/Lava string 1.2.png" id="6_3ig1c"]
+[ext_resource type="Texture2D" uid="uid://dce1sl0jhf5tq" path="res://assets/Lava/bg/Lava sacred totem.png" id="7_qb48u"]
+[ext_resource type="Texture2D" uid="uid://7epjkqixuvt1" path="res://assets/Lava/bg/charlie.png" id="8_a7qbx"]
+[ext_resource type="Texture2D" uid="uid://6ig3jblvk30h" path="res://assets/Lava/bg/Lava rocks 1.2.png" id="9_crqtj"]
+[ext_resource type="Texture2D" uid="uid://c8pfqd7t2qvwg" path="res://assets/Lava/bg/Lava rocks 1.3.png" id="10_i3owy"]
+[ext_resource type="Texture2D" uid="uid://bad2e701k43fc" path="res://assets/Lava/bg/Lava rocks 1.4.png" id="11_y8ftx"]
+[ext_resource type="PackedScene" uid="uid://de351llk3cd4a" path="res://scenes/platforms.tscn" id="12_qb48u"]
+[ext_resource type="Texture2D" uid="uid://dqcp28qw2irg5" path="res://assets/Lava/platforms/base plate short.png" id="13_a7qbx"]
+[ext_resource type="Texture2D" uid="uid://boeq5gu6eva5l" path="res://assets/Lava/platforms/lava level base platform.png" id="14_crqtj"]
+[ext_resource type="PackedScene" uid="uid://cyb8mswk5ab6n" path="res://scenes/masks.tscn" id="15_i3owy"]
+[ext_resource type="Texture2D" uid="uid://cpd23mlw1ojqm" path="res://assets/masks/mascara 2.png" id="16_y8ftx"]
+[ext_resource type="PackedScene" uid="uid://by6n82hi1deg1" path="res://scenes/killzone.tscn" id="17_a7qbx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qb48u"]
+size = Vector2(240, 36)
+
+[sub_resource type="Animation" id="Animation_a7qbx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1202, -382)]
+}
+
+[sub_resource type="Animation" id="Animation_crqtj"]
+resource_name = "move"
+length = 1.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4666667),
+"transitions": PackedFloat32Array(1, 3.0314324),
+"update": 0,
+"values": [Vector2(-1202, -382), Vector2(-1198, 985)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i3owy"]
+_data = {
+&"RESET": SubResource("Animation_a7qbx"),
+&"move": SubResource("Animation_crqtj")
+}
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_crqtj"]
+
+[node name="fire" type="Node" unique_id=455023856]
+script = ExtResource("1_crqtj")
+
+[node name="CharacterBody2D" parent="." unique_id=839196691 instance=ExtResource("1_52nqi")]
+position = Vector2(-2629, -59)
+scale = Vector2(0.5, 0.5)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1676985492]
+position = Vector2(0, -224)
+zoom = Vector2(0.6, 0.6)
+
+[node name="Visuals" type="Node" parent="." unique_id=1245916308]
+
+[node name="Bg" type="CanvasLayer" parent="Visuals" unique_id=1141904033]
+layer = -1
+follow_viewport_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals/Bg" unique_id=1689515612]
+position = Vector2(-244, 236)
+texture = ExtResource("2_ia3m4")
+
+[node name="-3" type="CanvasLayer" parent="Visuals" unique_id=1835290917]
+layer = -1
+scale = Vector2(2, 2)
+transform = Transform2D(2, 0, 0, 2, 0, 0)
+follow_viewport_enabled = true
+follow_viewport_scale = 0.7
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals/-3" unique_id=2065276650]
+position = Vector2(-620, -92.14282)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_tuqhi")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Visuals/-3" unique_id=149044091]
+position = Vector2(795, -60.892822)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_jwixg")
+
+[node name="-2" type="CanvasLayer" parent="Visuals" unique_id=66822053]
+layer = -1
+follow_viewport_enabled = true
+follow_viewport_scale = 0.8
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals/-2" unique_id=772112551]
+position = Vector2(-1130, -237.50002)
+texture = ExtResource("5_sbjtb")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Visuals/-2" unique_id=979242990]
+position = Vector2(751.99994, 244.00006)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("6_3ig1c")
+
+[node name="-1" type="CanvasLayer" parent="Visuals" unique_id=135530421]
+layer = -1
+follow_viewport_enabled = true
+follow_viewport_scale = 0.9
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals/-1" unique_id=1530551207]
+position = Vector2(-405.55554, 72.22222)
+texture = ExtResource("7_qb48u")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Visuals/-1" unique_id=641071202]
+position = Vector2(0, 648.8889)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_a7qbx")
+
+[node name="0" type="CanvasLayer" parent="Visuals" unique_id=389646712]
+layer = -1
+follow_viewport_enabled = true
+
+[node name="1" type="CanvasLayer" parent="Visuals" unique_id=1504417584]
+follow_viewport_enabled = true
+follow_viewport_scale = 1.1
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals/1" unique_id=2076332023]
+position = Vector2(-2308.1821, 258.1818)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("9_crqtj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Visuals/1" unique_id=1473992733]
+position = Vector2(-1677.2727, -750.90906)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_i3owy")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Visuals/1" unique_id=1158056241]
+position = Vector2(-485.4546, 719.0908)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("11_y8ftx")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Visuals/1" unique_id=1531480809]
+position = Vector2(1069.0908, 615.4546)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_i3owy")
+flip_h = true
+flip_v = true
+
+[node name="Sprite2D5" type="Sprite2D" parent="Visuals/1" unique_id=244197388]
+position = Vector2(1898.1816, -469.09088)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_i3owy")
+flip_h = true
+
+[node name="Platforms" parent="." unique_id=753640222 instance=ExtResource("12_qb48u")]
+position = Vector2(-2629, 200)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms" unique_id=1196539758]
+position = Vector2(2, 9)
+scale = Vector2(0.085, 0.1)
+texture = ExtResource("13_a7qbx")
+
+[node name="Platforms2" parent="." unique_id=207815579 instance=ExtResource("12_qb48u")]
+position = Vector2(-2035, -51)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms2" unique_id=721639399]
+position = Vector2(2, 9)
+scale = Vector2(0.085, 0.1)
+texture = ExtResource("13_a7qbx")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=724349624]
+position = Vector2(-1202, -382)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1691220107]
+position = Vector2(0, 8)
+scale = Vector2(1.3, 1)
+shape = SubResource("RectangleShape2D_qb48u")
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D" unique_id=1693928942]
+position = Vector2(2, 9)
+scale = Vector2(0.085, 0.1)
+texture = ExtResource("13_a7qbx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatableBody2D" unique_id=374855985]
+libraries/ = SubResource("AnimationLibrary_i3owy")
+autoplay = &"move"
+
+[node name="Platforms4" parent="." unique_id=21862168 instance=ExtResource("12_qb48u")]
+position = Vector2(-659, 622)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms4" unique_id=438345169]
+position = Vector2(2, 9)
+scale = Vector2(0.085, 0.1)
+texture = ExtResource("13_a7qbx")
+
+[node name="Platforms5" parent="." unique_id=488811733 instance=ExtResource("12_qb48u")]
+position = Vector2(36, 615)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms5" unique_id=267039576]
+position = Vector2(2, 9)
+scale = Vector2(0.085, 0.1)
+texture = ExtResource("13_a7qbx")
+
+[node name="Platforms6" parent="." unique_id=124563292 instance=ExtResource("12_qb48u")]
+position = Vector2(623, 465)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms6" unique_id=839168626]
+position = Vector2(2, 9)
+scale = Vector2(0.085, 0.1)
+texture = ExtResource("13_a7qbx")
+
+[node name="Platforms7" parent="." unique_id=2003606149 instance=ExtResource("12_qb48u")]
+position = Vector2(1231, 163)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms7" unique_id=1483476237]
+position = Vector2(-1, 170)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("14_crqtj")
+
+[node name="Masks" parent="." unique_id=1231055558 instance=ExtResource("15_i3owy")]
+position = Vector2(1827, -280)
+
+[node name="Sprite2D" type="Sprite2D" parent="Masks" unique_id=1697336460]
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("16_y8ftx")
+
+[node name="Killzone" parent="." unique_id=620467106 instance=ExtResource("17_a7qbx")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1047244385]
+position = Vector2(1, 1020)
+shape = SubResource("WorldBoundaryShape2D_crqtj")
+
+[connection signal="body_entered" from="Masks" to="." method="_on_masks_body_entered"]
